@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Contact — {{ company_name }}{% endblock %}
+{% block content %}<section class="container py-5 content-narrow"><p class="eyebrow">ÉCHANGEONS</p><h1 class="fw-bold">Contactez-nous</h1><p>Une question sur nos services ? Envoyez-nous un message.</p><div class="mb-3">{% if company_phone %}<p><strong>Téléphone :</strong> {{ company_phone }}</p>{% endif %}{% if company_email %}<p><strong>E-mail :</strong> {{ company_email }}</p>{% endif %}{% if company_address %}<p><strong>Adresse :</strong> {{ company_address }}</p>{% endif %}</div><form method="post" class="card card-body shadow-sm">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Envoyer le message</button></form></section>{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Devis gratuit — {{ company_name }}{% endblock %}
+{% block content %}<section class="container py-5 content-narrow"><p class="eyebrow">VOTRE DEMANDE</p><h1 class="fw-bold">Demander un devis gratuit</h1><p>Décrivez votre besoin. Notre équipe pourra vous recontacter pour préciser votre demande.</p><form method="post" class="card card-body shadow-sm mt-4">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Envoyer ma demande</button><small class="text-secondary mt-2">Les informations fournies seront utilisées pour traiter votre demande.</small></form></section>{% endblock %}

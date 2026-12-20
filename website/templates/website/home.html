@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}RivTrans Express — Transport et livraison{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center min-vh-50">
+      <div class="col-lg-7">
+        <p class="eyebrow">NICE · CANNES · ALPES-MARITIMES</p>
+        <h1 class="display-4 fw-bold">Votre transport,<br><span>notre engagement.</span></h1>
+        <p class="lead mt-3">Des solutions de transport et de livraison pensées pour les particuliers et les professionnels.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-primary btn-lg" href="{% url 'inquiries:quote' %}">Demander un devis gratuit</a>
+          <a class="btn btn-outline-primary btn-lg" href="{% url 'shipments:tracking' %}">Suivre un colis</a>
+        </div>
+      </div>
+      <div class="col-lg-5 mt-4 mt-lg-0"><div class="hero-card"><div class="display-1">🚚</div><h2 class="h4">À votre service</h2><p class="mb-0">Une relation de proximité et un suivi clair de vos expéditions.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="text-center mb-4"><p class="eyebrow">NOS ENGAGEMENTS</p><h2 class="fw-bold">Un service simple et professionnel</h2></div>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="feature-card"><h3 class="h5">Proximité</h3><p>Une présence orientée vers Nice, Cannes et les communes voisines.</p></div></div>
+    <div class="col-md-4"><div class="feature-card"><h3 class="h5">Clarté</h3><p>Une demande de devis simple et des informations de suivi accessibles.</p></div></div>
+    <div class="col-md-4"><div class="feature-card"><h3 class="h5">Professionnalisme</h3><p>Des échanges adaptés aux besoins des particuliers et des entreprises.</p></div></div>
+  </div>
+</section>
+{% endblock %}

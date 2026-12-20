@@ -1,0 +1,16 @@
+:root { --rt-blue: #1256a0; --rt-navy: #0b2440; --rt-pale: #edf5ff; }
+body { color: #172b42; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.site-nav { background: var(--rt-navy); }
+.navbar-brand span, .hero h1 span { color: #78b7ff; }
+.hero { background: linear-gradient(120deg, #edf5ff 0%, #fff 65%); }
+.min-vh-50 { min-height: 390px; }
+.eyebrow { color: var(--rt-blue); font-size: .78rem; font-weight: 800; letter-spacing: .13em; }
+.btn-primary { background: var(--rt-blue); border-color: var(--rt-blue); }
+.hero-card, .feature-card { height: 100%; padding: 2rem; border: 1px solid #dce8f5; border-radius: 1.1rem; background: white; box-shadow: 0 12px 35px rgba(11,36,64,.07); }
+.hero-card { text-align: center; padding: 3rem 2rem; }
+.feature-card p { color: #617286; margin-bottom: 0; }
+.content-narrow { max-width: 850px; }
+.site-footer { background: var(--rt-navy); color: white; }
+.site-footer p { color: #c5d5e7; }
+form p { margin-bottom: 1rem; }
+form input, form select, form textarea { display: block; width: 100%; padding: .55rem .7rem; border: 1px solid #ced8e4; border-radius: .4rem; }
