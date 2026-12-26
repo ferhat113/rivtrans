@@ -1,28 +1,61 @@
 {% extends "base.html" %}
-{% block title %}RivTrans Express — Transport et livraison{% endblock %}
+{% load static %}
+{% block title %}{{ company_name }} — Transport et livraison à Peymeinade, dans le 06 et partout en France{% endblock %}
 {% block content %}
 <section class="hero">
   <div class="container py-5">
     <div class="row align-items-center min-vh-50">
-      <div class="col-lg-7">
-        <p class="eyebrow">NICE · CANNES · ALPES-MARITIMES</p>
-        <h1 class="display-4 fw-bold">Votre transport,<br><span>notre engagement.</span></h1>
-        <p class="lead mt-3">Des solutions de transport et de livraison pensées pour les particuliers et les professionnels.</p>
+      <div class="col-lg-6">
+        <p class="eyebrow">PEYMEINADE · ALPES-MARITIMES · EST DU VAR · FRANCE ENTIÈRE</p>
+        <h1 class="display-5 fw-bold">Votre transport,<br><span>notre engagement.</span></h1>
+        <p class="lead mt-3">Transport routier de marchandises en véhicule utilitaire : tournées régulières, livraisons express, petits déménagements, remplacements et location avec chauffeur.</p>
+        <p class="fw-semibold text-primary">Disponible 7j/7, sans contrainte horaire.</p>
         <div class="d-flex flex-wrap gap-2 mt-4">
-          <a class="btn btn-primary btn-lg" href="{% url 'inquiries:quote' %}">Demander un devis gratuit</a>
-          <a class="btn btn-outline-primary btn-lg" href="{% url 'shipments:tracking' %}">Suivre un colis</a>
+          <a class="btn btn-primary btn-lg" href="{% url 'inquiries:contact' %}">Demander un devis gratuit</a>
+          <a class="btn btn-outline-primary btn-lg" href="tel:{{ company_phone_link }}">📞 {{ company_phone }}</a>
         </div>
       </div>
-      <div class="col-lg-5 mt-4 mt-lg-0"><div class="hero-card"><div class="display-1">🚚</div><h2 class="h4">À votre service</h2><p class="mb-0">Une relation de proximité et un suivi clair de vos expéditions.</p></div></div>
+      <div class="col-lg-6 mt-4 mt-lg-0">
+        <a href="{% url 'website:home' %}" class="hero-logo d-block"><img src="{% static 'img/logo.jpg' %}" alt="{{ company_name }}" class="img-fluid" width="1248" height="832"></a>
+      </div>
     </div>
   </div>
 </section>
+
+<section class="container pt-5">
+  {% include "website/_presentation.html" %}
+</section>
+
 <section class="container py-5">
-  <div class="text-center mb-4"><p class="eyebrow">NOS ENGAGEMENTS</p><h2 class="fw-bold">Un service simple et professionnel</h2></div>
-  <div class="row g-4">
-    <div class="col-md-4"><div class="feature-card"><h3 class="h5">Proximité</h3><p>Une présence orientée vers Nice, Cannes et les communes voisines.</p></div></div>
-    <div class="col-md-4"><div class="feature-card"><h3 class="h5">Clarté</h3><p>Une demande de devis simple et des informations de suivi accessibles.</p></div></div>
-    <div class="col-md-4"><div class="feature-card"><h3 class="h5">Professionnalisme</h3><p>Des échanges adaptés aux besoins des particuliers et des entreprises.</p></div></div>
+  <div class="text-center mb-4"><p class="eyebrow">NOS PRESTATIONS</p><h2 class="fw-bold">Une solution pour chaque besoin</h2></div>
+  <div class="row g-4 justify-content-center">
+    {% for p in prestations %}
+    <div class="col-md-6 col-lg-4"><div class="feature-card"><div class="feature-icon" aria-hidden="true">{{ p.icon }}</div><h3 class="h5">{{ p.title }}</h3><p>{{ p.text }}</p></div></div>
+    {% endfor %}
+  </div>
+  <div class="text-center mt-4"><a class="btn btn-outline-primary" href="{% url 'website:services' %}">Voir tous nos services</a></div>
+</section>
+
+<section class="container py-2">
+  <div class="vehicle-band">
+    <div class="row text-center g-3 align-items-center">
+      <div class="col-md-4"><div class="vehicle-figure">{{ vehicle_capacity }}</div><div class="small">de capacité de chargement</div></div>
+      <div class="col-md-4"><div class="vehicle-figure">{{ vehicle_payload }}</div><div class="small">de charge utile</div></div>
+      <div class="col-md-4"><div class="vehicle-figure">7j/7</div><div class="small">sans contrainte horaire</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-4">
+  <div class="zone-band">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-8">
+        <p class="eyebrow text-white-50">ZONE D'INTERVENTION</p>
+        <h2 class="h3 fw-bold">Basé à Peymeinade, partout où vous en avez besoin</h2>
+        <p class="mb-0">J'interviens sur tout le 06 et l'est du Var, ainsi que sur tout le territoire national — pour une tournée régulière, une livraison express ou un remplacement (pics d'activité, vacances…).</p>
+      </div>
+      <div class="col-lg-4 text-lg-end"><a class="btn btn-light btn-lg fw-semibold" href="{% url 'inquiries:contact' %}">Nous contacter</a></div>
+    </div>
   </div>
 </section>
 {% endblock %}

@@ -8,7 +8,7 @@ RUN addgroup --system app && adduser --system --ingroup app app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-RUN mkdir -p /app/staticfiles /app/media && chown -R app:app /app
+RUN mkdir -p /app/staticfiles /app/media && DJANGO_DEBUG=True python manage.py collectstatic --noinput && chown -R app:app /app
 USER app
 
 EXPOSE 8000
